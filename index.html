@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CurrencyFlow | Currency Converter</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="market.css">
+    <link rel="stylesheet" href="history.css">
+    <link rel="stylesheet" href="conversion-history.css">
+    <link rel="stylesheet" href="theme.css">
+
+    <link rel="icon" href="data:,">
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">⇄</span>
+            Currency<span>Flow</span>
+        </div>
+
+        <button id="themeToggle"
+                class="theme-btn"
+                aria-label="Change theme">
+            ☀️
+        </button>
+
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div class="hero-badge">
+                Global Currency Exchange
+            </div>
+
+            <h1>
+                Convert currencies <span>worldwide.</span>
+            </h1>
+
+            <p>
+                Latest exchange rates. Simple conversions.
+            </p>
+
+        </section>
+
+        <section class="converter-card">
+
+            <div class="card-header">
+
+                <h2>Currency Converter</h2>
+
+                <span id="apiStatus" class="status">
+                    Connecting...
+                </span>
+
+            </div>
+
+            <label for="amount">Amount</label>
+
+            <input type="number"
+                   id="amount"
+                   value="100"
+                   min="0"
+                   step="any">
+
+            <div class="currency-row">
+
+                <div class="currency-field">
+
+                    <label for="fromCurrency">From</label>
+
+                    <input type="search"
+                           id="fromSearch"
+                           class="currency-search"
+                           placeholder="Search currency..."
+                           aria-label="Search source currency">
+
+                    <select id="fromCurrency"></select>
+
+                </div>
+
+                <button id="swapBtn"
+                        class="swap-btn"
+                        aria-label="Swap currencies">
+                    ⇄
+                </button>
+
+                <div class="currency-field">
+
+                    <label for="toCurrency">To</label>
+
+                    <input type="search"
+                           id="toSearch"
+                           class="currency-search"
+                           placeholder="Search currency..."
+                           aria-label="Search target currency">
+
+                    <select id="toCurrency"></select>
+
+                </div>
+
+            </div>
+
+            <div class="result-box" aria-live="polite">
+
+                <p id="conversionText">
+                    Converted Amount
+                </p>
+
+                <h2 id="result">--</h2>
+
+                <p id="exchangeRate">
+                    Waiting for exchange rates
+                </p>
+
+            </div>
+
+            <button id="convertBtn"
+                    class="convert-btn">
+                Convert Currency
+            </button>
+
+            <div class="update-info">
+
+                <p id="lastUpdated">
+                    Last updated: --
+                </p>
+
+                <button id="refreshBtn">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+            <p class="delay-notice">
+                Exchange rates may be delayed by 15 minutes.
+            </p>
+
+            <p class="history-source">
+
+                Rates by
+
+                <a href="https://exchangerate.dev/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Exchangerate.dev
+                </a>
+
+            </p>
+
+        </section>
+
+        <section class="popular-section">
+
+            <h2>Popular Exchange Rates</h2>
+
+            <div class="rates-grid">
+
+                <div class="rate-card">
+                    <span class="flag">🇺🇸</span>
+                    <h3>USD / INR</h3>
+                    <p id="usdRate">--</p>
+                </div>
+
+                <div class="rate-card">
+                    <span class="flag">🇪🇺</span>
+                    <h3>EUR / INR</h3>
+                    <p id="eurRate">--</p>
+                </div>
+
+                <div class="rate-card">
+                    <span class="flag">🇬🇧</span>
+                    <h3>GBP / INR</h3>
+                    <p id="gbpRate">--</p>
+                </div>
+
+                <div class="rate-card">
+                    <span class="flag">🇦🇪</span>
+                    <h3>AED / INR</h3>
+                    <p id="aedRate">--</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+
+            Powered by
+
+            <a href="https://exchangerate.dev/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Exchangerate.dev
+            </a>
+
+        </p>
+
+        <p>
+            Indicative exchange rates, not for settlement.
+        </p>
+
+        <p>
+            &copy; 2026 CurrencyFlow. All rights reserved.
+        </p>
+
+    </footer>
+
+    <!-- Chart library -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+    <!-- CurrencyFlow JavaScript files -->
+
+    <script src="currencies.js"></script>
+    <script src="theme.js"></script>
+    <script src="market.js"></script>
+    <script src="script.js"></script>
+    <script src="history.js"></script>
+    <script src="conversion-history.js"></script>
+
+</body>
+
+</html>
