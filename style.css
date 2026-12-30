@@ -327,3 +327,27 @@ footer a {
         flex-wrap: wrap;
     }
 }
+.brand-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.developer-name {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #34d399;
+    margin: 0;
+}
+
+body.light-mode .developer-name {
+    color: #047857;
+}
+
+@media (max-width: 480px) {
+    .developer-name {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+}
